@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online PDF Tools — Edit, Convert, and Manage PDFs</title>
+  <meta name="description" content="Online PDF Tools: a comprehensive collection of free online PDF utilities to edit, convert, sign, and manage PDF files directly in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Online PDF Tools home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="PDF document icon">
+            <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#F45A43"/>
+            <path d="M7 8.5h2.2a1.6 1.6 0 0 1 0 3.2H7V8.5Zm1.2.9v1.4h1a.7.7 0 0 0 0-1.4h-1Z" fill="#fff"/>
+            <text x="7.4" y="17" font-family="Inter, sans-serif" font-size="5" font-weight="700" fill="#fff">PDF</text>
+          </svg>
+        </span>
+        <span class="brand-name">Online PDF Tools</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#ai">AI</a></li>
+          <li class="nav-item has-chevron" data-dropdown>
+            <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">PDF Software <svg class="chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="dropdown" role="menu">
+              <a href="#apps" role="menuitem">PDF for Windows</a>
+              <a href="#apps" role="menuitem">PDF for Mac</a>
+              <a href="#apps" role="menuitem">PDF for iPhone/iPad</a>
+              <a href="#apps" role="menuitem">PDF for Android</a>
+            </div>
+          </li>
+          <li class="nav-item has-chevron" data-dropdown>
+            <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">PDF Online Tools <svg class="chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="dropdown" role="menu">
+              <a href="#edit" role="menuitem">Edit PDF</a>
+              <a href="#from" role="menuitem">PDF to Word</a>
+              <a href="#to" role="menuitem">Word to PDF</a>
+              <a href="#manage" role="menuitem">Merge PDF</a>
+            </div>
+          </li>
+          <li class="nav-item has-chevron" data-dropdown>
+            <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">Utilities <svg class="chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="dropdown" role="menu">
+              <a href="#manage" role="menuitem">Extract PDF</a>
+              <a href="#manage" role="menuitem">Rotate PDF</a>
+              <a href="#sign" role="menuitem">Sign PDF</a>
+            </div>
+          </li>
+          <li class="nav-item has-chevron" data-dropdown>
+            <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">Resources <svg class="chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="dropdown" role="menu">
+              <a href="#footer" role="menuitem">Blog</a>
+              <a href="#footer" role="menuitem">Guide</a>
+              <a href="#footer" role="menuitem">Community</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" aria-label="Select language">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span>EN</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#ai">AI</a>
+      <a href="#apps">PDF Software</a>
+      <a href="#edit">PDF Online Tools</a>
+      <a href="#manage">Utilities</a>
+      <a href="#footer">Resources</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-intro">
+      <h1>Online PDF Tools</h1>
+      <p>Edit, convert, create, and manage PDF files directly in your browser. Access a comprehensive collection of free online PDF utilities — no installation required.</p>
+    </section>
+
+    <section class="category" id="edit">
+      <div class="category-head">
+        <h2>Edit &amp; Read</h2>
+        <p>30+ tools to edit, merge, crop, highlight, and read PDF files.</p>
+      </div>
+      <div class="tool-grid" data-category="edit"></div>
+    </section>
+
+    <section class="category" id="from">
+      <div class="category-head">
+        <h2>Convert from PDF</h2>
+        <p>Convert PDF and PDF pages to documents, texts, images, and more.</p>
+      </div>
+      <div class="tool-grid" data-category="from"></div>
+    </section>
+
+    <section class="category" id="to">
+      <div class="category-head">
+        <h2>Convert to PDF</h2>
+        <p>Free and fast convert documents, text, images, and webpages to PDF.</p>
+      </div>
+      <div class="tool-grid" data-category="to"></div>
+    </section>
+
+    <section class="category" id="manage">
+      <div class="category-head">
+        <h2>PDF Page Management</h2>
+        <p>Organize, extract, and reorder pages within your PDF documents.</p>
+      </div>
+      <div class="tool-grid" data-category="manage">
+        <article class="tool-card">
+          <span class="tool-icon" data-icon="extract"></span>
+          <h3 class="tool-title">Extract PDF</h3>
+          <p class="tool-desc">Extract pages from PDF documents.</p>
+          <a class="tool-btn" href="#manage">Extract Now</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-icon" data-icon="rotate"></span>
+          <h3 class="tool-title">Rotate PDF</h3>
+          <p class="tool-desc">Rotate PDF pages or PDF files.</p>
+          <a class="tool-btn" href="#manage">Rotate Now</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-icon" data-icon="delete"></span>
+          <h3 class="tool-title">Delete PDF Pages</h3>
+          <p class="tool-desc">Delete pages from PDF files.</p>
+          <a class="tool-btn" href="#manage">Delete Now</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-icon" data-icon="addpages"></span>
+          <h3 class="tool-title">Add Pages to PDF</h3>
+          <p class="tool-desc">Add pages to your PDF.</p>
+          <a class="tool-btn" href="#manage">Add Now</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="category" id="sign">
+      <div class="category-head">
+        <h2>Sign</h2>
+        <p>Sign and fill out PDF forms securely and free.</p>
+      </div>
+      <div class="tool-grid three" data-category="sign">
+        <article class="tool-card">
+          <span class="tool-icon" data-icon="sign"></span>
+          <h3 class="tool-title">Sign PDF</h3>
+          <p class="tool-desc">Sign PDF documents electronically and securely.</p>
+          <a class="tool-btn" href="#sign">Sign Now</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-icon" data-icon="fill"></span>
+          <h3 class="tool-title">Fill out PDF</h3>
+          <p class="tool-desc">Fill out PDF forms with ease in your browser.</p>
+          <a class="tool-btn" href="#sign">Fill out Now</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-icon" data-icon="createfill"></span>
+          <h3 class="tool-title">Create fillable PDF</h3>
+          <p class="tool-desc">Create fillable PDF forms for any workflow.</p>
+          <a class="tool-btn" href="#sign">Create Now</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="apps-section" id="apps">
+      <div class="apps-intro">
+        <h2>Online PDF Software &amp; Apps</h2>
+        <p>Beyond online tools, get the complete PDF software suite for Windows, Mac, Android, and iOS. Enjoy advanced PDF editing and conversion capabilities wherever you work.</p>
+      </div>
+      <div class="app-grid">
+        <article class="app-card theme-blue">
+          <div class="app-content">
+            <h3>Online PDF for Windows</h3>
+            <p>A full desktop PDF application for editing, education, and business. Unlock advanced PDF features on your PC.</p>
+            <a class="app-cta" href="#apps">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="app-visual">
+            <span class="deco deco-blue" aria-hidden="true"></span>
+            <span class="device laptop" aria-hidden="true">
+              <span class="laptop-screen"><span class="ui-bar"></span><span class="ui-line"></span><span class="ui-line"></span><span class="ui-block"></span></span>
+              <span class="laptop-base"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="app-card theme-purple">
+          <div class="app-content">
+            <h3>Online PDF for Mac</h3>
+            <p>A smooth desktop PDF workflow for editing and document work, built for Mac users everywhere.</p>
+            <a class="app-cta" href="#apps">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="app-visual">
+            <span class="deco deco-purple" aria-hidden="true"></span>
+            <span class="device laptop" aria-hidden="true">
+              <span class="laptop-screen"><span class="ui-bar"></span><span class="ui-line"></span><span class="ui-line"></span><span class="ui-block"></span></span>
+              <span class="laptop-base"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="app-card theme-green">
+          <div class="app-content">
+            <h3>Online PDF for Android</h3>
+            <p>A free mobile PDF app to read, edit, and scan documents on the go. Your mobile PDF workflow, simplified.</p>
+            <a class="app-cta" href="#apps">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="app-visual">
+            <span class="deco deco-green" aria-hidden="true"></span>
+            <span class="device phone" aria-hidden="true">
+              <span class="phone-notch"></span>
+              <span class="phone-screen"><span class="ui-bar"></span><span class="ui-line"></span><span class="ui-block"></span></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="app-card theme-yellow">
+          <div class="app-content">
+            <h3>Online PDF for iOS</h3>
+            <p>Powerful PDF tools for iPhone and iPad. Read, edit, and work with documents for true mobile productivity.</p>
+            <a class="app-cta" href="#apps">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="app-visual">
+            <span class="deco deco-yellow" aria-hidden="true"></span>
+            <span class="device phone" aria-hidden="true">
+              <span class="phone-notch"></span>
+              <span class="phone-screen"><span class="ui-bar"></span><span class="ui-line"></span><span class="ui-block"></span></span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Online PDF Tools home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="PDF document icon">
+              <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#F45A43"/>
+              <path d="M7 8.5h2.2a1.6 1.6 0 0 1 0 3.2H7V8.5Zm1.2.9v1.4h1a.7.7 0 0 0 0-1.4h-1Z" fill="#fff"/>
+              <text x="7.4" y="17" font-family="Inter, sans-serif" font-size="5" font-weight="700" fill="#fff">PDF</text>
+            </svg>
+          </span>
+          <span class="brand-name">Online PDF Tools</span>
+        </a>
+        <p class="footer-tagline">All your PDF tools, discovered in one place.</p>
+        <div class="social-icons">
+          <a href="#footer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg></a>
+          <a href="#footer" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.5 3h3l-6.6 7.5L21.8 21h-6l-4.7-6.1L5.7 21H2.7l7-8L2.3 3h6.1l4.2 5.6L17.5 3Zm-1 16h1.6L7.6 4.7H5.9L16.5 19Z"/></svg></a>
+          <a href="#footer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.3v3h2.6v8h3.6Z"/></svg></a>
+          <a href="#footer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 7.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8Zm5.7-7.6a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM21 8.3a5.7 5.7 0 0 0-1.6-4A5.7 5.7 0 0 0 15.4 3c-1.3-.1-5.5-.1-6.8 0a5.7 5.7 0 0 0-4 1.6 5.7 5.7 0 0 0-1.6 4c-.1 1.3-.1 5.5 0 6.8a5.7 5.7 0 0 0 1.6 4 5.7 5.7 0 0 0 4 1.6c1.3.1 5.5.1 6.8 0a5.7 5.7 0 0 0 4-1.6 5.7 5.7 0 0 0 1.6-4c.1-1.3.1-5.5 0-6.8Z"/></svg></a>
+          <a href="#footer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.9 8.6H4.2V20h2.7V8.6ZM5.5 4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2ZM20 20h-2.7v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H10.5V8.6h2.6v1.3h.1c.4-.7 1.3-1.5 2.7-1.5 2.8 0 3.3 1.9 3.3 4.3V20Z"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="footer-cols" aria-label="Footer">
+        <div class="footer-col">
+          <h4>PDF Software</h4>
+          <ul>
+            <li><a href="#apps">PDF for Windows</a></li>
+            <li><a href="#apps">PDF for Mac</a></li>
+            <li><a href="#apps">PDF for iPhone/iPad</a></li>
+            <li><a href="#apps">PDF for Android</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>PDF Online Tools</h4>
+          <ul>
+            <li><a href="#from">PDF to Word</a></li>
+            <li><a href="#from">PDF to Excel</a></li>
+            <li><a href="#manage">Add Pages to PDF</a></li>
+            <li><a href="#from">PDF to JPG</a></li>
+            <li><a href="#from">PDF to PNG</a></li>
+            <li><a href="#edit">More PDF tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#footer">Community</a></li>
+            <li><a href="#footer">Blog</a></li>
+            <li><a href="#footer">Guide</a></li>
+            <li><a href="#footer">User Reviews</a></li>
+            <li><a href="#footer">Video Tutorials</a></li>
+            <li><a href="#footer">Product Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#footer">About Us</a></li>
+            <li><a href="#footer">Contact Us</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-legal">
+      <ul>
+        <li><a href="#footer">Terms and Conditions</a></li>
+        <li><a href="#footer">Privacy Policy</a></li>
+        <li><a href="#footer">Cookies</a></li>
+        <li><a href="#footer">License Agreement</a></li>
+        <li><a href="#footer">Trademarks</a></li>
+        <li><a href="#footer">Statement of Nonconformation</a></li>
+        <li><a href="#footer">Statement on Security</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="help-button" aria-label="Open Help">
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm.9 12.4H9.1v-1.7h1.8v1.7Zm1.9-5.2c-.3.5-.8.8-.9 1.3v.4H9.1v-.6c0-.7.4-1.2.9-1.6.4-.3.6-.5.6-.9 0-.5-.4-.8-.9-.8-.5 0-.9.3-1 .8H7.2c.1-1.2 1.1-2 2.4-2 1.2 0 2.3.7 2.4 2 0 .6-.2 1-.9 1.5Z"/></svg>
+    <span>Help</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
