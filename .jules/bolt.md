@@ -1,0 +1,3 @@
+## 2026-08-29 - In-memory store index for idempotency requestId lookups
+**Learning:** `server/store.js` stores jobs in an in-memory JS object (`state.jobs`). `findByRequestId()` performed an $O(N)$ linear scan (`Object.values(state.jobs).find`) on every job creation (`POST /api/v1/jobs`) to check idempotency. As jobs accumulate in state, job creation latency scaled linearly with total stored job count. Maintaining a synchronized `requestIdIndex` Map provides $O(1)$ lookups and eliminates CPU overhead.
+**Action:** When working with in-memory stores in Node backend architectures, maintain auxiliary `Map` indexes for secondary key lookups rather than iterating over `Object.values()`.

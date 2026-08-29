@@ -6,6 +6,17 @@ const config = require("./config");
 const dbFile = path.join(config.dataDir, "db.json");
 
 let state = { jobs: {}, uploads: {} };
+// In-memory index for O(1) job lookup by requestId (requestId -> jobId).
+const requestIdIndex = new Map();
+
+function rebuildIndexes() {
+  requestIdIndex.clear();
+  for (const job of Object.values(state.jobs)) {
+    if (job.requestId) {
+      requestIdIndex.set(job.requestId, job.id);
+    }
+  }
+}
 
 function load() {
   try {
@@ -19,6 +30,7 @@ function load() {
     console.error("[store] failed to load db, starting fresh:", err.message);
     state = { jobs: {}, uploads: {} };
   }
+  rebuildIndexes();
 }
 
 let writeTimer = null;
@@ -67,6 +79,9 @@ function updateUpload(id, patch) {
 
 function createJob(job) {
   state.jobs[job.id] = job;
+  if (job.requestId) {
+    requestIdIndex.set(job.requestId, job.id);
+  }
   persist();
   return job;
 }
@@ -77,14 +92,23 @@ function getJob(id) {
 
 function updateJob(id, patch) {
   if (!state.jobs[id]) return null;
-  state.jobs[id] = { ...state.jobs[id], ...patch, updatedAt: Date.now() };
+  const oldJob = state.jobs[id];
+  if (patch.requestId !== undefined && patch.requestId !== oldJob.requestId) {
+    if (oldJob.requestId) requestIdIndex.delete(oldJob.requestId);
+    if (patch.requestId) requestIdIndex.set(patch.requestId, id);
+  }
+  state.jobs[id] = { ...oldJob, ...patch, updatedAt: Date.now() };
   persist();
   return state.jobs[id];
 }
 
+// ⚡ Bolt Optimization: Replace O(N) array iteration over jobs with O(1) Map lookup.
+// Under high request volumes or large job counts, O(N) linear scanning of all jobs
+// on every POST /api/v1/jobs request causes CPU bottlenecks.
 function findByRequestId(requestId) {
   if (!requestId) return null;
-  return Object.values(state.jobs).find((j) => j.requestId === requestId) || null;
+  const jobId = requestIdIndex.get(requestId);
+  return jobId ? state.jobs[jobId] || null : null;
 }
 
 // Expire jobs whose retention window has passed and remove their files.
@@ -112,6 +136,7 @@ function expireDue(storage) {
       expired++;
       // Bound the size of db.json: drop tombstones that expired a day ago.
       if (job.expiresAt && now - job.expiresAt > 24 * 60 * 60 * 1000) {
+        if (job.requestId) requestIdIndex.delete(job.requestId);
         delete state.jobs[job.id];
       }
       persist();
